@@ -1,5 +1,5 @@
 {
-  "current_index": 33,
+  "current_index": 34,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -326,6 +326,11 @@
     {
       "topic": "B2-2｜serialVersionUID、transient；Redis session 改版後讀不回來、權限欄位掉了",
       "finished": "2026-11-28",
+      "steps": 1
+    },
+    {
+      "topic": "B3-1｜checked vs unchecked：編譯器逼你處理 vs 不管；什麼時候用哪個",
+      "finished": "2026-11-29",
       "steps": 1
     }
   ]
