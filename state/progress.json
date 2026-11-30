@@ -1,5 +1,5 @@
 {
-  "current_index": 34,
+  "current_index": 35,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -331,6 +331,11 @@
     {
       "topic": "B3-1｜checked vs unchecked：編譯器逼你處理 vs 不管；什麼時候用哪個",
       "finished": "2026-11-29",
+      "steps": 1
+    },
+    {
+      "topic": "B3-2｜try-with-resources；catch 了只印 log 的問題；finally 裡 return 會怎樣",
+      "finished": "2026-11-30",
       "steps": 1
     }
   ]
