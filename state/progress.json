@@ -1,5 +1,5 @@
 {
-  "current_index": 35,
+  "current_index": 36,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -336,6 +336,11 @@
     {
       "topic": "B3-2｜try-with-resources；catch 了只印 log 的問題；finally 裡 return 會怎樣",
       "finished": "2026-11-30",
+      "steps": 1
+    },
+    {
+      "topic": "B5-1｜count++ 為什麼多執行緒會算錯；synchronized 怎麼解",
+      "finished": "2026-12-01",
       "steps": 1
     }
   ]
