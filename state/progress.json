@@ -1,5 +1,5 @@
 {
-  "current_index": 36,
+  "current_index": 37,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -341,6 +341,11 @@
     {
       "topic": "B5-1｜count++ 為什麼多執行緒會算錯；synchronized 怎麼解",
       "finished": "2026-12-01",
+      "steps": 1
+    },
+    {
+      "topic": "B5-2｜volatile 管得到「看得到最新值」、管不到「一串動作一體」；AtomicInteger",
+      "finished": "2026-12-02",
       "steps": 1
     }
   ]
