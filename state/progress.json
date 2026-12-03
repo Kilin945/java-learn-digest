@@ -1,5 +1,5 @@
 {
-  "current_index": 37,
+  "current_index": 38,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -346,6 +346,11 @@
     {
       "topic": "B5-2｜volatile 管得到「看得到最新值」、管不到「一串動作一體」；AtomicInteger",
       "finished": "2026-12-02",
+      "steps": 1
+    },
+    {
+      "topic": "B5-3｜執行緒池的參數；為什麼佇列不能沒上限（Executors 預設工廠的坑）",
+      "finished": "2026-12-03",
       "steps": 1
     }
   ]

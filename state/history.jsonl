@@ -164,3 +164,4 @@
 {"date": "2026-11-30", "topic": "B3-2｜try-with-resources；catch 了只印 log 的問題；finally 裡 return 會怎樣", "step": 1, "summary": "try-with-resources 讓實作 AutoCloseable 的資源離開區塊自動關閉（後宣告先關），close 的錯會變成 suppressed 掛在原例外上而不蓋掉它；catch 只印 log 會吞掉錯誤、上層以為成功且交易不回滾；finally 裡 return 會蓋掉 try 的回傳值並吃掉正在拋的例外。"}
 {"date": "2026-12-01", "topic": "B5-1｜count++ 為什麼多執行緒會算錯；synchronized 怎麼解", "step": 1, "summary": "count++ 是讀、加、寫三步，多執行緒交錯會互相蓋掉結果而少算；synchronized 讓這段一次只進一條執行緒，前提是大家搶同一把鎖。"}
 {"date": "2026-12-02", "topic": "B5-2｜volatile 管得到「看得到最新值」、管不到「一串動作一體」；AtomicInteger", "step": 1, "summary": "volatile 只保證一條執行緒寫的值別條馬上讀得到（可見性），不會把 count++ 的讀、加、寫三步綁成一體；要一體就用 AtomicInteger（CAS，失敗重來、不上鎖）或 synchronized。"}
+{"date": "2026-12-03", "topic": "B5-3｜執行緒池的參數；為什麼佇列不能沒上限（Executors 預設工廠的坑）", "step": 1, "summary": "執行緒池任務進來的順序是先補滿核心、再進佇列、佇列滿了才擴編、最後才拒絕；Executors.newFixedThreadPool 的佇列沒上限，後兩步永遠走不到，任務堆到 OOM，所以實務上自己 new ThreadPoolExecutor，佇列設上限並選好拒絕策略。"}
