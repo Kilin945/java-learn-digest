@@ -1,54 +1,54 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;color:#333;background:#ecf7ef;padding:16px;">
+<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',Arial,sans-serif;color:#333;line-height:1.7;font-size:15px;">
 
-<div style="border-left:6px solid #4caf72;background:#ffffff;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:17px;font-weight:bold;color:#1e9e57;">
-📘 每週回顧 · Java / Spring Boot · 2026-11-27
+<div style="border-left:6px solid #88a83f;background:#f2f6e8;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
+<div style="font-size:18px;font-weight:bold;color:#6e8c28;">📘 每週回顧 · Java / Spring Boot · 2026-12-04</div>
+<div style="font-size:13px;color:#666;margin-top:4px;">本週走過：序列化 → 例外處理 → 多執行緒 → 前後端一條鏈。先自己想答案，再往下看解答。</div>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0;">這週你從「Spring 怎麼包住方法」一路走到「請求怎麼進來」，最後碰了 Java 序列化。先別翻解答，每題在腦中（或紙上）講出答案，再對照信末。</p>
+<div style="background:#f2f6e8;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<div style="font-weight:bold;color:#6e8c28;margin-bottom:10px;">✍️ 回想題</div>
+
+<div style="margin-bottom:12px;"><b>Q1（淺）</b>　<code>serialVersionUID</code> 是什麼？存進 Redis 時寫進去、讀出來時會發生什麼事？</div>
+
+<div style="margin-bottom:12px;"><b>Q2（淺）</b>　checked exception 和 unchecked exception 差在哪？各舉一個例子，並說明 Spring <code>@Transactional</code> 預設對哪一種回滾。</div>
+
+<div style="margin-bottom:12px;"><b>Q3（中）</b>　Redis session 改版後，使用者的權限欄位突然變 false。請說出至少兩種可能原因（提示：一個跟 <code>serialVersionUID</code> 有關，一個跟關鍵字有關）。</div>
+
+<div style="margin-bottom:12px;"><b>Q4（中）</b>　下面這段有什麼問題？上層會以為發生什麼事？<br>
+<code>try { saveOrder(); } catch (Exception e) { log.error("fail", e); }</code></div>
+
+<div style="margin-bottom:12px;"><b>Q5（中）</b>　<code>try { return 1; } finally { return 2; }</code> 回傳什麼？如果 try 裡是拋出例外呢？另外，try-with-resources 的 close 也出錯時，錯誤會怎麼處理？</div>
+
+<div style="margin-bottom:12px;"><b>Q6（中）</b>　為什麼 <code>count++</code> 在多執行緒下會算錯？只把 <code>count</code> 加上 <code>volatile</code> 能解決嗎？為什麼？</div>
+
+<div style="margin-bottom:12px;"><b>Q7（深）</b>　<code>synchronized</code> 與 <code>AtomicInteger</code> 都能讓計數正確，它們的做法各是什麼？<code>synchronized</code> 有什麼前提才有效？</div>
+
+<div style="margin-bottom:4px;"><b>Q8（綜合）</b>　(a) 執行緒池收到任務時的處理順序是什麼？為什麼 <code>Executors.newFixedThreadPool</code> 在實務上有 OOM 風險？(b) 前端用 <code>$.ajax</code> 呼叫 <code>qa-ask</code>，整條鏈經過哪幾站？對話泡泡沒出現時，你會先看哪裡？</div>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 20px;margin-bottom:16px;">
-<div style="font-weight:bold;color:#1e9e57;margin-bottom:10px;">📝 回想題</div>
+<div style="border-top:2px dashed #88a83f;margin:20px 0 12px;text-align:center;color:#6e8c28;font-weight:bold;padding-top:10px;">—— 解答 ——</div>
 
-<p style="margin:0 0 12px;"><b>Q1（淺）</b>　Spring 的 <code>@Transactional</code>、<code>@Secured</code> 是怎麼「生效」的？用「替身（proxy）」這個詞說一遍：替身在真方法的前後做了什麼？</p>
+<div style="background:#ffffff;border:1px solid #dfe8c8;border-radius:10px;padding:16px 18px;">
 
-<p style="margin:0 0 12px;"><b>Q2</b>　同一個 class 裡，方法 <code>a()</code> 呼叫自己的 <code>b()</code>，而 <code>b()</code> 標了 <code>@Transactional</code>，為什麼交易沒開？你可以用哪個方法在執行時驗證？</p>
+<div style="margin-bottom:10px;"><b>A1</b>　類別的版本號。存時寫進位元組、讀時比對，不同就丟 <code>InvalidClassException</code>。不自己寫的話，編譯器依類別結構算，所以一改版就變。</div>
 
-<p style="margin:0 0 12px;"><b>Q3</b>　下面這段，資料庫最後是 commit 還是 rollback？為什麼？如果要讓它 rollback，有哪兩種改法？
-<br><code>@Transactional public void save() { try { repo.save(x); throw new RuntimeException(); } catch (Exception e) { log.error("fail", e); } }</code></p>
+<div style="margin-bottom:10px;"><b>A2</b>　checked 直接繼承 <code>Exception</code>（如 <code>IOException</code>），編譯器強迫你 catch 或 throws；unchecked 繼承 <code>RuntimeException</code> 或 <code>Error</code>，編譯器不管。<code>@Transactional</code> 預設只對 unchecked 回滾。</div>
 
-<p style="margin:0 0 12px;"><b>Q4</b>　方法丟出 <code>IOException</code>（checked exception），<code>@Transactional</code> 預設會 commit 還是 rollback？要怎麼改？另外，<code>private</code> 方法標 <code>@Transactional</code> 為什麼沒用？</p>
+<div style="margin-bottom:10px;"><b>A3</b>　① 沒固定 <code>serialVersionUID</code>：改版後版本號變，舊資料讀不回來（丟 <code>InvalidClassException</code>）。② 固定了 UID 但新增欄位：不會炸，但舊資料讀回來新欄位是預設值（boolean 為 false）。③ 欄位被標 <code>transient</code>：不會被存，讀回來是預設值，權限就變 false。</div>
 
-<p style="margin:0 0 12px;"><b>Q5</b>　一個 <code>POST /orders</code> 請求進來，依序經過哪幾個角色才到你的 Controller 方法？如果網址查不到、或網址對但 HTTP 方法不對，各回什麼狀態碼？</p>
+<div style="margin-bottom:10px;"><b>A4</b>　catch 只印 log 就把例外吞掉了。上層會以為儲存成功，且交易不會回滾，資料可能不一致。要嘛往上丟、要嘛包成 unchecked 再丟。</div>
 
-<p style="margin:0 0 12px;"><b>Q6</b>　<code>@RequestBody</code> 與 <code>@RestController</code> 背後都用了什麼元件？請求的 <code>Content-Type</code> 不對、JSON 格式壞掉，各回幾號錯誤？如果忘了寫 <code>@RequestBody</code>，會發生什麼事？</p>
+<div style="margin-bottom:10px;"><b>A5</b>　回傳 2（finally 的 return 蓋掉 try 的回傳值）。try 拋例外時，finally 裡 return 會把例外吃掉，呼叫端完全不知道。try-with-resources 的 close 錯誤會變成 suppressed 掛在原例外上，不會蓋掉原本的例外（可用 <code>getSuppressed()</code> 取得）。</div>
 
-<p style="margin:0 0 12px;"><b>Q7</b>　Filter 與 Interceptor 差在哪一層？哪一個拿得到 handler？如果例外是在 Filter 裡丟出來的，<code>@ControllerAdvice</code> 接得到嗎？</p>
+<div style="margin-bottom:10px;"><b>A6</b>　<code>count++</code> 是讀、加、寫三步，多執行緒交錯時會互相蓋掉結果而少算。只加 <code>volatile</code> 不行：它只保證「看得到最新值」（可見性），不會把三步綁成一體（原子性）。</div>
 
-<p style="margin:0 0 4px;"><b>Q8（深）</b>　<code>class Order implements Serializable { private Customer customer; }</code>，其中 <code>Customer</code> 沒有 implements <code>Serializable</code>。呼叫 <code>writeObject(order)</code> 會怎樣？用哪兩個 API 完成「寫出去、讀回來」？再串起來想：Q2 的 proxy 概念跟這題有沒有關聯？（開放題，沒有標準答案，想想看就好。）</p>
+<div style="margin-bottom:10px;"><b>A7</b>　<code>synchronized</code>：這段一次只讓一條執行緒進去（上鎖）；前提是大家要搶<b>同一把鎖</b>。<code>AtomicInteger</code>：用 CAS（compare-and-swap），失敗就重來，不上鎖。</div>
+
+<div style="margin-bottom:4px;"><b>A8</b>　(a) 順序：先補滿核心執行緒 → 進佇列 → 佇列滿了才擴編到最大執行緒數 → 最後才拒絕。<code>newFixedThreadPool</code> 的佇列沒上限，所以「擴編」與「拒絕」永遠走不到，任務一直堆到 OOM。實務上自己 <code>new ThreadPoolExecutor</code>，佇列設上限並選好拒絕策略。<br>
+(b) <code>$.ajax</code> 發 POST（帶 JSON）→ HTTP 請求 → 後端 Controller（<code>qa-ask</code>）處理 → 回 JSON → 前端 success callback 渲染成對話泡泡。出問題先開瀏覽器 Network 分頁，看請求有沒有發出、狀態碼、回應內容，就能判斷是哪一站斷掉。</div>
+
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 20px;margin-bottom:16px;">
-<div style="font-weight:bold;color:#1e9e57;margin-bottom:10px;">—— 解答 ——</div>
-
-<p style="margin:0 0 10px;"><b>A1</b>　Spring 產生一個長得跟原物件一樣的 proxy，呼叫時先經過 proxy：在真方法<b>之前</b>開交易／檢查權限，<b>之後</b>依結果 commit／rollback。註解只是「請替我包」的標記，真正的工作由 proxy 做。</p>
-
-<p style="margin:0 0 10px;"><b>A2</b>　同類內部呼叫是 <code>this.b()</code>，<code>this</code> 是真物件而不是 proxy，所以 proxy 沒機會開交易，<code>b()</code> 上的註解被略過（self-invocation）。驗證：在 <code>b()</code> 裡印 <code>TransactionSynchronizationManager.isActualTransactionActive()</code>，對照從外部呼叫與內部呼叫的結果。</p>
-
-<p style="margin:0 0 10px;"><b>A3</b>　<b>commit</b>。例外被自己 try-catch 吃掉了，沒穿出方法，proxy 看到的是「正常結束」。改法：(1) 在 catch 裡重新拋出（<code>throw e</code> 或包成 RuntimeException）；(2) 呼叫 <code>TransactionAspectSupport.currentTransactionStatus().setRollbackOnly()</code>。</p>
-
-<p style="margin:0 0 10px;"><b>A4</b>　預設 <b>commit</b>，只有 RuntimeException 與 Error 才 rollback。解法：<code>@Transactional(rollbackFor = Exception.class)</code>。<code>private</code>（以及 final）方法 proxy 攔不到，所以註解無效；改成 <code>public</code>（非 final）。</p>
-
-<p style="margin:0 0 10px;"><b>A5</b>　請求 → <code>DispatcherServlet</code>（Spring MVC 唯一入口）→ 問 <code>HandlerMapping</code>（啟動時由 <code>@RequestMapping</code> 系列註解建好的「HTTP 方法＋網址 → Controller 方法」對照表）→ 查到才呼叫你的 Controller 方法。網址查不到 <b>404</b>；網址對但方法不對 <b>405</b>。</p>
-
-<p style="margin:0 0 10px;"><b>A6</b>　都靠 <code>HttpMessageConverter</code>（預設 JSON 用 Jackson）：<code>@RequestBody</code> 把 JSON 讀成物件（進），<code>@ResponseBody</code>／<code>@RestController</code> 把回傳物件寫成 JSON（出）。Content-Type 不對 <b>415</b>；JSON 壞掉 <b>400</b>。忘了 <code>@RequestBody</code> 會被當成 <code>@ModelAttribute</code>，物件欄位全是 <code>null</code>。</p>
-
-<p style="margin:0 0 10px;"><b>A7</b>　Filter 在 Servlet 層、<code>DispatcherServlet</code> 之前，不知道 handler；Interceptor 在 Spring MVC 層，<b>拿得到 handler</b>，適合權限與記錄。Filter 裡丟出的例外在 <code>DispatcherServlet</code> 範圍之外，<code>@ControllerAdvice</code> <b>接不到</b>。</p>
-
-<p style="margin:0;"><b>A8</b>　執行時丟 <code>NotSerializableException</code>（編譯不會報錯）；類別以及欄位裡的每個物件都要 implements <code>Serializable</code>。寫出用 <code>ObjectOutputStream.writeObject</code>，讀回用 <code>ObjectInputStream.readObject</code>。開放題的關聯：兩者都是「物件在記憶體中的樣子」與「外界看到的形式」之間的轉換，也都靠一個標記或約定（<code>Serializable</code>／註解）讓框架知道怎麼處理。</p>
-</div>
-
-<p style="margin:0;text-align:center;color:#1e9e57;font-size:13px;">答對幾題不重要，能用自己的話講出「為什麼」才算真的學會 🌱</p>
+<div style="text-align:center;color:#999;font-size:12px;margin-top:14px;">本週辛苦了，週末好好休息，下週繼續 💪</div>
 
 </div>
