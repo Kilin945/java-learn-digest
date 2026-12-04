@@ -1,5 +1,5 @@
 {
-  "current_index": 38,
+  "current_index": 39,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -351,6 +351,11 @@
     {
       "topic": "B5-3｜執行緒池的參數；為什麼佇列不能沒上限（Executors 預設工廠的坑）",
       "finished": "2026-12-03",
+      "steps": 1
+    },
+    {
+      "topic": "B7-1｜一條鏈：$.ajax → HTTP 請求 → Controller → 回 JSON → 前端渲染（qa-ask）",
+      "finished": "2026-12-04",
       "steps": 1
     }
   ]
