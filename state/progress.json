@@ -1,5 +1,5 @@
 {
-  "current_index": 39,
+  "current_index": 40,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -356,6 +356,11 @@
     {
       "topic": "B7-1｜一條鏈：$.ajax → HTTP 請求 → Controller → 回 JSON → 前端渲染（qa-ask）",
       "finished": "2026-12-04",
+      "steps": 1
+    },
+    {
+      "topic": "B7-2｜CORS 是什麼、什麼時候撞到；同步 vs 非同步",
+      "finished": "2026-12-05",
       "steps": 1
     }
   ]
