@@ -1,5 +1,5 @@
 {
-  "current_index": 40,
+  "current_index": 41,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -361,6 +361,11 @@
     {
       "topic": "B7-2｜CORS 是什麼、什麼時候撞到；同步 vs 非同步",
       "finished": "2026-12-05",
+      "steps": 1
+    },
+    {
+      "topic": "C1-1｜ORM：Entity 怎麼對到資料表，不用自己寫 SQL 和轉欄位",
+      "finished": "2026-12-06",
       "steps": 1
     }
   ]
