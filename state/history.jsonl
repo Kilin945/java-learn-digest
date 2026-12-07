@@ -168,3 +168,4 @@
 {"date": "2026-12-04", "topic": "B7-1｜一條鏈：$.ajax → HTTP 請求 → Controller → 回 JSON → 前端渲染（qa-ask）", "step": 1, "summary": "前端用 $.ajax 發 POST（帶 JSON）的 HTTP 請求到 qa-ask，後端 Controller 接住處理並回 JSON，前端在 success callback 裡把 JSON 渲染成對話泡泡；出問題時用瀏覽器 Network 分頁看是哪一站斷掉。"}
 {"date": "2026-12-05", "topic": "B7-2｜CORS 是什麼、什麼時候撞到；同步 vs 非同步", "step": 1, "summary": "CORS 是瀏覽器在網頁與 API「不同源」時扣下沒帶允許標頭的回應（伺服器其實已收到請求），後端加 Access-Control-Allow-Origin 解決；同步是原地等、畫面凍住，非同步是先往下做、結果回來進 callback，前端打 API 用非同步。"}
 {"date": "2026-12-06", "topic": "C1-1｜ORM：Entity 怎麼對到資料表，不用自己寫 SQL 和轉欄位", "step": 1, "summary": "ORM 是把資料表和物件對起來：@Entity 類別對一張表、一個物件對一列、一個屬性對一個欄位，由 Hibernate 代勞寫 SQL 與轉欄位，你只操作物件。"}
+{"date": "2026-12-07", "topic": "C1-2｜N+1 怎麼發生；join fetch；lazy vs eager 各自的代價", "step": 1, "summary": "N+1 是 1 次查清單加迴圈裡 N 次查 lazy 關聯；解法是用 join fetch（或 @BatchSize）一次撈回；關聯預設留 lazy，因為 eager 會把整張關聯網拖出來、lazy 的坑是 N+1 與離開交易後的 LazyInitializationException。"}

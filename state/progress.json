@@ -1,5 +1,5 @@
 {
-  "current_index": 41,
+  "current_index": 42,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -366,6 +366,11 @@
     {
       "topic": "C1-1｜ORM：Entity 怎麼對到資料表，不用自己寫 SQL 和轉欄位",
       "finished": "2026-12-06",
+      "steps": 1
+    },
+    {
+      "topic": "C1-2｜N+1 怎麼發生；join fetch；lazy vs eager 各自的代價",
+      "finished": "2026-12-07",
       "steps": 1
     }
   ]
