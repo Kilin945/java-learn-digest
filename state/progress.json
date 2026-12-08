@@ -1,5 +1,5 @@
 {
-  "current_index": 42,
+  "current_index": 43,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -371,6 +371,11 @@
     {
       "topic": "C1-2｜N+1 怎麼發生；join fetch；lazy vs eager 各自的代價",
       "finished": "2026-12-07",
+      "steps": 1
+    },
+    {
+      "topic": "C2-1｜用一段轉帳 code 講 ACID 四個保證",
+      "finished": "2026-12-08",
       "steps": 1
     }
   ]
