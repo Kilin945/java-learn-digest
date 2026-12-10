@@ -1,5 +1,5 @@
 {
-  "current_index": 44,
+  "current_index": 45,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -381,6 +381,11 @@
     {
       "topic": "C2-2｜髒讀、不可重複讀、幻讀；四個隔離級別各擋掉哪一個",
       "finished": "2026-12-09",
+      "steps": 1
+    },
+    {
+      "topic": "C3｜Flyway 版本化腳本 vs 啟動自檢補欄位 vs hbm2ddl auto",
+      "finished": "2026-12-10",
       "steps": 1
     }
   ]
