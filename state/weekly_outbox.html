@@ -1,54 +1,67 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',Arial,sans-serif;color:#333;line-height:1.7;font-size:15px;">
+<div style="max-width:680px;margin:0 auto;padding:16px;background:#fdeef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;color:#333;line-height:1.7;font-size:15px;">
 
-<div style="border-left:6px solid #88a83f;background:#f2f6e8;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
-<div style="font-size:18px;font-weight:bold;color:#6e8c28;">📘 每週回顧 · Java / Spring Boot · 2026-12-04</div>
-<div style="font-size:13px;color:#666;margin-top:4px;">本週走過：序列化 → 例外處理 → 多執行緒 → 前後端一條鏈。先自己想答案，再往下看解答。</div>
+<div style="border-left:6px solid #e0738a;padding:8px 14px;margin-bottom:16px;background:#ffffff;border-radius:6px;font-size:17px;font-weight:bold;color:#d83a5e;">
+📘 每週回顧 · Java / Spring Boot · 2026-12-11
 </div>
 
-<div style="background:#f2f6e8;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<div style="font-weight:bold;color:#6e8c28;margin-bottom:10px;">✍️ 回想題</div>
-
-<div style="margin-bottom:12px;"><b>Q1（淺）</b>　<code>serialVersionUID</code> 是什麼？存進 Redis 時寫進去、讀出來時會發生什麼事？</div>
-
-<div style="margin-bottom:12px;"><b>Q2（淺）</b>　checked exception 和 unchecked exception 差在哪？各舉一個例子，並說明 Spring <code>@Transactional</code> 預設對哪一種回滾。</div>
-
-<div style="margin-bottom:12px;"><b>Q3（中）</b>　Redis session 改版後，使用者的權限欄位突然變 false。請說出至少兩種可能原因（提示：一個跟 <code>serialVersionUID</code> 有關，一個跟關鍵字有關）。</div>
-
-<div style="margin-bottom:12px;"><b>Q4（中）</b>　下面這段有什麼問題？上層會以為發生什麼事？<br>
-<code>try { saveOrder(); } catch (Exception e) { log.error("fail", e); }</code></div>
-
-<div style="margin-bottom:12px;"><b>Q5（中）</b>　<code>try { return 1; } finally { return 2; }</code> 回傳什麼？如果 try 裡是拋出例外呢？另外，try-with-resources 的 close 也出錯時，錯誤會怎麼處理？</div>
-
-<div style="margin-bottom:12px;"><b>Q6（中）</b>　為什麼 <code>count++</code> 在多執行緒下會算錯？只把 <code>count</code> 加上 <code>volatile</code> 能解決嗎？為什麼？</div>
-
-<div style="margin-bottom:12px;"><b>Q7（深）</b>　<code>synchronized</code> 與 <code>AtomicInteger</code> 都能讓計數正確，它們的做法各是什麼？<code>synchronized</code> 有什麼前提才有效？</div>
-
-<div style="margin-bottom:4px;"><b>Q8（綜合）</b>　(a) 執行緒池收到任務時的處理順序是什麼？為什麼 <code>Executors.newFixedThreadPool</code> 在實務上有 OOM 風險？(b) 前端用 <code>$.ajax</code> 呼叫 <code>qa-ask</code>，整條鏈經過哪幾站？對話泡泡沒出現時，你會先看哪裡？</div>
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 6px 0;">這週從 CORS 一路走到資料庫索引。先不要往下捲，每題在腦中（或紙上）回答，再對照最下面的解答。</p>
+<p style="margin:0;color:#888;font-size:13px;">題目由淺入深，後面幾題需要把不同天的概念串起來。</p>
 </div>
 
-<div style="border-top:2px dashed #88a83f;margin:20px 0 12px;text-align:center;color:#6e8c28;font-weight:bold;padding-top:10px;">—— 解答 ——</div>
-
-<div style="background:#ffffff;border:1px solid #dfe8c8;border-radius:10px;padding:16px 18px;">
-
-<div style="margin-bottom:10px;"><b>A1</b>　類別的版本號。存時寫進位元組、讀時比對，不同就丟 <code>InvalidClassException</code>。不自己寫的話，編譯器依類別結構算，所以一改版就變。</div>
-
-<div style="margin-bottom:10px;"><b>A2</b>　checked 直接繼承 <code>Exception</code>（如 <code>IOException</code>），編譯器強迫你 catch 或 throws；unchecked 繼承 <code>RuntimeException</code> 或 <code>Error</code>，編譯器不管。<code>@Transactional</code> 預設只對 unchecked 回滾。</div>
-
-<div style="margin-bottom:10px;"><b>A3</b>　① 沒固定 <code>serialVersionUID</code>：改版後版本號變，舊資料讀不回來（丟 <code>InvalidClassException</code>）。② 固定了 UID 但新增欄位：不會炸，但舊資料讀回來新欄位是預設值（boolean 為 false）。③ 欄位被標 <code>transient</code>：不會被存，讀回來是預設值，權限就變 false。</div>
-
-<div style="margin-bottom:10px;"><b>A4</b>　catch 只印 log 就把例外吞掉了。上層會以為儲存成功，且交易不會回滾，資料可能不一致。要嘛往上丟、要嘛包成 unchecked 再丟。</div>
-
-<div style="margin-bottom:10px;"><b>A5</b>　回傳 2（finally 的 return 蓋掉 try 的回傳值）。try 拋例外時，finally 裡 return 會把例外吃掉，呼叫端完全不知道。try-with-resources 的 close 錯誤會變成 suppressed 掛在原例外上，不會蓋掉原本的例外（可用 <code>getSuppressed()</code> 取得）。</div>
-
-<div style="margin-bottom:10px;"><b>A6</b>　<code>count++</code> 是讀、加、寫三步，多執行緒交錯時會互相蓋掉結果而少算。只加 <code>volatile</code> 不行：它只保證「看得到最新值」（可見性），不會把三步綁成一體（原子性）。</div>
-
-<div style="margin-bottom:10px;"><b>A7</b>　<code>synchronized</code>：這段一次只讓一條執行緒進去（上鎖）；前提是大家要搶<b>同一把鎖</b>。<code>AtomicInteger</code>：用 CAS（compare-and-swap），失敗就重來，不上鎖。</div>
-
-<div style="margin-bottom:4px;"><b>A8</b>　(a) 順序：先補滿核心執行緒 → 進佇列 → 佇列滿了才擴編到最大執行緒數 → 最後才拒絕。<code>newFixedThreadPool</code> 的佇列沒上限，所以「擴編」與「拒絕」永遠走不到，任務一直堆到 OOM。實務上自己 <code>new ThreadPoolExecutor</code>，佇列設上限並選好拒絕策略。<br>
-(b) <code>$.ajax</code> 發 POST（帶 JSON）→ HTTP 請求 → 後端 Controller（<code>qa-ask</code>）處理 → 回 JSON → 前端 success callback 渲染成對話泡泡。出問題先開瀏覽器 Network 分頁，看請求有沒有發出、狀態碼、回應內容，就能判斷是哪一站斷掉。</div>
-
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q1｜CORS（12/05）</p>
+<p style="margin:0;">前端 <code>http://localhost:3000</code> 打 <code>http://localhost:8080/api/users</code>，瀏覽器 Console 報 CORS 錯誤。請問：後端到底有沒有收到這個請求？真正擋下回應的是誰？後端要補什麼才能解決？</p>
 </div>
 
-<div style="text-align:center;color:#999;font-size:12px;margin-top:14px;">本週辛苦了，週末好好休息，下週繼續 💪</div>
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q2｜ORM（12/06）</p>
+<p style="margin:0;">用自己的話說明：<code>@Entity</code> 類別、物件、屬性，分別對應到資料庫的什麼？用 JPA 之後，誰幫你寫 SQL、誰幫你把查詢結果轉成物件？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q3｜N+1（12/07）</p>
+<p style="margin:0;">查出 100 個訂單後，在迴圈裡逐筆讀 <code>order.getItems()</code>（lazy 關聯）。總共會發出幾次 SQL？怎麼修？另外，為什麼關聯預設不直接設成 eager？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q4｜ACID（12/08）</p>
+<p style="margin:0;">轉帳程式先「A 扣 100」再「B 加 100」，中間丟了例外。ACID 的哪一個字母保證 A 不會白白少 100？<code>@Transactional</code> 底層做了什麼事才辦得到？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q5｜隔離級別（12/09）</p>
+<p style="margin:0;">寫出髒讀、不可重複讀、幻讀各自的情境（一句話即可）。四個隔離級別各擋掉哪幾種？MySQL 預設是哪一級？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q6｜Migration（12/10）</p>
+<p style="margin:0;">團隊有 dev / SIT / UAT / PRD 四個環境，為什麼不能靠人手動去各環境改表？Flyway 怎麼解決？它靠哪張表記帳？為什麼 <code>hbm2ddl auto</code> 不適合拿來管正式環境？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q7｜索引（12/11）</p>
+<p style="margin:0;">InnoDB 的索引為什麼用「又矮又寬」的 B+ 樹？找一筆資料大約讀幾頁？跑 <code>EXPLAIN</code> 時，看哪兩個欄位判斷有沒有走索引？</p>
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q8｜綜合串連</p>
+<p style="margin:0;">一支 API 回傳訂單清單很慢。請列出你會依序檢查的 3 件事，並說明各自對應這週的哪一課（提示：SQL 次數、單次查詢速度、資料表結構）。</p>
+</div>
+
+<div style="border-left:6px solid #e0738a;padding:6px 14px;margin:22px 0 12px 0;font-weight:bold;color:#d83a5e;font-size:16px;">
+—— 解答 ——
+</div>
+
+<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;font-size:14px;">
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A1.</b> 後端<b>有收到</b>請求並處理了；是<b>瀏覽器</b>發現回應沒帶允許的標頭，把回應扣下不交給前端 JS。後端補 <code>Access-Control-Allow-Origin</code>（Spring 可用 <code>@CrossOrigin</code> 或全域 CORS 設定）。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A2.</b> <code>@Entity</code> 類別 ↔ 一張表；一個物件 ↔ 一列（row）；一個屬性 ↔ 一個欄位（column）。SQL 與欄位轉換由 Hibernate 代勞，你只操作物件。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A3.</b> 1 + 100 = <b>101 次</b>（1 次查清單，加 N 次查 lazy 關聯）。修法：<code>join fetch</code>（或 <code>@BatchSize</code>）一次撈回。不預設 eager 是因為它會把整張關聯網都拖出來、不管用不用得到；lazy 的代價是 N+1 與離開交易後的 <code>LazyInitializationException</code>，所以要自己控制何時抓。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A4.</b> <b>A（Atomicity）</b>：全做或全不做，例外時整段 rollback，A 的扣款會被還原。<code>@Transactional</code> 本質是關掉 autocommit，最後一次 commit 或 rollback。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A5.</b> 髒讀：讀到別人<b>未 commit</b> 的資料。不可重複讀：同一筆資料被別人改後，我讀兩次結果不同。幻讀：同條件被別人新增資料後，兩次筆數不同。級別：讀未提交（都不擋）→ 讀已提交（擋髒讀）→ 可重複讀（再擋不可重複讀）→ 序列化（再擋幻讀）。MySQL 預設<b>可重複讀</b>；一般查詢走快照讀，幾乎看不到幻讀，要更嚴就用 <code>FOR UPDATE</code> 或 UNIQUE 索引。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A6.</b> 手動改各環境的表會漏改、亂序、沒紀錄。Flyway 把每次變更寫成<b>有版本的 SQL 腳本</b>，部署時自動跑到最新，並記在 <code>flyway_schema_history</code>。<code>hbm2ddl auto</code> 看不到實際 SQL、也回不去，不適合正式環境。</p>
+<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A7.</b> B+ 樹路標在上、資料在葉、葉頁串成鏈；又矮又寬，所以找一筆只讀約 <b>3、4 頁</b>。<code>EXPLAIN</code> 看 <code>key</code> 有沒有值、<code>type</code> 是不是 <code>ALL</code>（ALL 代表全表掃描，沒走索引）。</p>
+<p style="margin:0;"><b style="color:#d83a5e;">A8.</b> ① 先數 SQL 次數：是不是 N+1？→ 用 <code>join fetch</code>／<code>@BatchSize</code>（C1-2）。② 把慢的那條 SQL 拿去跑 <code>EXPLAIN</code>，看有沒有走索引、是不是 <code>type=ALL</code>（C4-1）。③ 若缺索引，用 Flyway 新增一支有版本的 migration 腳本加上去，讓各環境一致（C3）。</p>
+</div>
 
 </div>
