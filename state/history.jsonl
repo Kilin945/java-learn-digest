@@ -172,3 +172,4 @@
 {"date": "2026-12-08", "topic": "C2-1｜用一段轉帳 code 講 ACID 四個保證", "step": 1, "summary": "ACID 是交易的四個保證：全做或全不做（A）、做完資料仍合法（C）、同時進行互不干擾（I）、commit 成功後不因當機消失（D）；@Transactional 的本質是關掉 autocommit，最後一次 commit 或 rollback。"}
 {"date": "2026-12-09", "topic": "C2-2｜髒讀、不可重複讀、幻讀；四個隔離級別各擋掉哪一個", "step": 1, "summary": "髒讀＝讀到別人未 commit 的資料，不可重複讀＝同一筆被改後讀兩次不同，幻讀＝同條件被新增資料後筆數不同；隔離級別每升一級多擋一種（讀已提交擋髒讀、可重複讀再擋不可重複讀、序列化再擋幻讀），MySQL 預設可重複讀，一般查詢用快照讀幾乎看不到幻讀，要更嚴就用 FOR UPDATE 或 UNIQUE 索引。"}
 {"date": "2026-12-10", "topic": "C3｜Flyway 版本化腳本 vs 啟動自檢補欄位 vs hbm2ddl auto", "step": 1, "summary": "schema migration 要工具，是因為手動改各環境的表會漏、會亂序、沒紀錄；Flyway 把每次變更寫成有版本的 SQL 腳本，部署時自動跑到最新並在 flyway_schema_history 記帳。啟動自檢補欄位只是折衷，hbm2ddl auto 則是看不到 SQL、回不去，兩者都不是正解。"}
+{"date": "2026-12-11", "topic": "C4-1｜索引像書的目錄：B+ 樹；用 EXPLAIN 看有沒有走索引", "step": 1, "summary": "索引是額外存的一份排好序的目錄，InnoDB 用又矮又寬的 B+ 樹（路標在上、資料在葉、葉頁串成鏈），所以找一筆只讀 3、4 頁；要確認有沒有走索引，用 EXPLAIN 看 key 有沒有值、type 是不是 ALL。"}

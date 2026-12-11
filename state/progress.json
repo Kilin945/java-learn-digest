@@ -1,5 +1,5 @@
 {
-  "current_index": 45,
+  "current_index": 46,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -386,6 +386,11 @@
     {
       "topic": "C3｜Flyway 版本化腳本 vs 啟動自檢補欄位 vs hbm2ddl auto",
       "finished": "2026-12-10",
+      "steps": 1
+    },
+    {
+      "topic": "C4-1｜索引像書的目錄：B+ 樹；用 EXPLAIN 看有沒有走索引",
+      "finished": "2026-12-11",
       "steps": 1
     }
   ]
