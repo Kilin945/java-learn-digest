@@ -1,5 +1,5 @@
 {
-  "current_index": 46,
+  "current_index": 47,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -391,6 +391,11 @@
     {
       "topic": "C4-1｜索引像書的目錄：B+ 樹；用 EXPLAIN 看有沒有走索引",
       "finished": "2026-12-11",
+      "steps": 1
+    },
+    {
+      "topic": "C4-2｜索引失效的情況；複合索引的最左前綴；回表與覆蓋索引",
+      "finished": "2026-12-12",
       "steps": 1
     }
   ]
