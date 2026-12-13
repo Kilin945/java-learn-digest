@@ -1,5 +1,5 @@
 {
-  "current_index": 47,
+  "current_index": 48,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -396,6 +396,11 @@
     {
       "topic": "C4-2｜索引失效的情況；複合索引的最左前綴；回表與覆蓋索引",
       "finished": "2026-12-12",
+      "steps": 1
+    },
+    {
+      "topic": "D1-1｜Hazelcast 內嵌在程式裡 vs Redis 獨立伺服器",
+      "finished": "2026-12-13",
       "steps": 1
     }
   ]
