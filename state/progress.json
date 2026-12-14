@@ -1,5 +1,5 @@
 {
-  "current_index": 48,
+  "current_index": 49,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -401,6 +401,11 @@
     {
       "topic": "D1-1｜Hazelcast 內嵌在程式裡 vs Redis 獨立伺服器",
       "finished": "2026-12-13",
+      "steps": 1
+    },
+    {
+      "topic": "D1-2｜Hazelcast 節點掛掉資料怎麼辦（備份數）；跟 Redis pub/sub 比",
+      "finished": "2026-12-14",
       "steps": 1
     }
   ]
