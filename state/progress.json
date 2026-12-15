@@ -1,5 +1,5 @@
 {
-  "current_index": 49,
+  "current_index": 50,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -406,6 +406,11 @@
     {
       "topic": "D1-2｜Hazelcast 節點掛掉資料怎麼辦（備份數）；跟 Redis pub/sub 比",
       "finished": "2026-12-14",
+      "steps": 1
+    },
+    {
+      "topic": "D2-1｜HTTP 輪詢 vs WebSocket 長連線",
+      "finished": "2026-12-15",
       "steps": 1
     }
   ]
