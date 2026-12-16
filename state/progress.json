@@ -1,5 +1,5 @@
 {
-  "current_index": 50,
+  "current_index": 51,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -411,6 +411,11 @@
     {
       "topic": "D2-1｜HTTP 輪詢 vs WebSocket 長連線",
       "finished": "2026-12-15",
+      "steps": 1
+    },
+    {
+      "topic": "D2-2｜斷線重連：退避、補回斷線期間的訊息、去重、心跳",
+      "finished": "2026-12-16",
       "steps": 1
     }
   ]
