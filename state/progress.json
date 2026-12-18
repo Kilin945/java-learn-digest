@@ -1,5 +1,5 @@
 {
-  "current_index": 52,
+  "current_index": 53,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -421,6 +421,11 @@
     {
       "topic": "D3-1｜訊息佇列做什麼：削峰、解耦、重試",
       "finished": "2026-12-17",
+      "steps": 1
+    },
+    {
+      "topic": "D3-2｜ack 什麼時候送；重複投遞要冪等；死信佇列",
+      "finished": "2026-12-18",
       "steps": 1
     }
   ]
