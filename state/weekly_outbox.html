@@ -1,67 +1,85 @@
-<div style="max-width:680px;margin:0 auto;padding:16px;background:#fdeef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;color:#333;line-height:1.7;font-size:15px;">
+<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;color:#333;">
 
-<div style="border-left:6px solid #e0738a;padding:8px 14px;margin-bottom:16px;background:#ffffff;border-radius:6px;font-size:17px;font-weight:bold;color:#d83a5e;">
-📘 每週回顧 · Java / Spring Boot · 2026-12-11
+<div style="border-left:6px solid #8a6bd8;padding:8px 14px;margin-bottom:16px;font-size:17px;font-weight:bold;color:#6b3bf6;">
+📘 每週回顧 · Java / Spring Boot · 2026-12-18
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 6px 0;">這週從 CORS 一路走到資料庫索引。先不要往下捲，每題在腦中（或紙上）回答，再對照最下面的解答。</p>
-<p style="margin:0;color:#888;font-size:13px;">題目由淺入深，後面幾題需要把不同天的概念串起來。</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0;">這週你從資料庫索引一路走到 Hazelcast、WebSocket、RabbitMQ。先別看解答，每題花 30 秒自己在腦中回答，再對照信末。答錯的地方就是最值得複習的地方。</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q1｜CORS（12/05）</p>
-<p style="margin:0;">前端 <code>http://localhost:3000</code> 打 <code>http://localhost:8080/api/users</code>，瀏覽器 Console 報 CORS 錯誤。請問：後端到底有沒有收到這個請求？真正擋下回應的是誰？後端要補什麼才能解決？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q1（暖身）</p>
+<p style="margin:0;">下面三個查詢，哪些會讓 MySQL 的索引失效？各自的原因是什麼？<br>
+(a) <code>WHERE DATE(created_at) = '2026-12-01'</code><br>
+(b) <code>WHERE name LIKE '%wang'</code><br>
+(c) <code>WHERE phone = 912345678</code>（<code>phone</code> 是 VARCHAR 欄位）</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q2｜ORM（12/06）</p>
-<p style="margin:0;">用自己的話說明：<code>@Entity</code> 類別、物件、屬性，分別對應到資料庫的什麼？用 JPA 之後，誰幫你寫 SQL、誰幫你把查詢結果轉成物件？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q2</p>
+<p style="margin:0;">有一個複合索引 <code>(a, b, c)</code>。<code>WHERE b = 1 AND c = 2</code> 為什麼用不到它？<code>SELECT a, b FROM t WHERE a = 1</code> 為什麼可能不需要「回表」？這種情況叫什麼？</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q3｜N+1（12/07）</p>
-<p style="margin:0;">查出 100 個訂單後，在迴圈裡逐筆讀 <code>order.getItems()</code>（lazy 關聯）。總共會發出幾次 SQL？怎麼修？另外，為什麼關聯預設不直接設成 eager？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q3</p>
+<p style="margin:0;">Hazelcast 和 Redis 最核心的差別是什麼？請從「資料放在哪」與「跟應用的生死關係」兩個角度說明。</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q4｜ACID（12/08）</p>
-<p style="margin:0;">轉帳程式先「A 扣 100」再「B 加 100」，中間丟了例外。ACID 的哪一個字母保證 A 不會白白少 100？<code>@Transactional</code> 底層做了什麼事才辦得到？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q4</p>
+<p style="margin:0;">Hazelcast 叢集裡有一個節點突然掛掉，在「備份數 = 1」和「備份數 = 0」兩種設定下，資料各會怎樣？另外，為什麼這個專案不乾脆改用 Redis pub/sub？</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q5｜隔離級別（12/09）</p>
-<p style="margin:0;">寫出髒讀、不可重複讀、幻讀各自的情境（一句話即可）。四個隔離級別各擋掉哪幾種？MySQL 預設是哪一級？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q5</p>
+<p style="margin:0;">相較於 HTTP 輪詢（polling），WebSocket 解決了什麼問題？它是怎麼從 HTTP 升級過去的？它帶來了什麼新的麻煩？</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q6｜Migration（12/10）</p>
-<p style="margin:0;">團隊有 dev / SIT / UAT / PRD 四個環境，為什麼不能靠人手動去各環境改表？Flyway 怎麼解決？它靠哪張表記帳？為什麼 <code>hbm2ddl auto</code> 不適合拿來管正式環境？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q6</p>
+<p style="margin:0;">WebSocket 斷線重連要做哪四件事？請各用一句話說明它解決什麼問題。</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q7｜索引（12/11）</p>
-<p style="margin:0;">InnoDB 的索引為什麼用「又矮又寬」的 B+ 樹？找一筆資料大約讀幾頁？跑 <code>EXPLAIN</code> 時，看哪兩個欄位判斷有沒有走索引？</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q7</p>
+<p style="margin:0;">訊息佇列（如 RabbitMQ）的三個主要好處是什麼？什麼樣的工作適合丟進佇列，什麼樣的不適合？</p>
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-<p style="margin:0 0 4px 0;font-weight:bold;color:#d83a5e;">Q8｜綜合串連</p>
-<p style="margin:0;">一支 API 回傳訂單清單很慢。請列出你會依序檢查的 3 件事，並說明各自對應這週的哪一課（提示：SQL 次數、單次查詢速度、資料表結構）。</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q8（綜合）</p>
+<p style="margin:0;">消費端「處理完業務邏輯、還沒送 ack 就斷線」，會發生什麼事？消費端該怎麼設計才不會出事？如果訊息重試用完還是失敗，該去哪裡？順序在什麼條件下才有保證？另外，這和 Q6 的「去重」在概念上有什麼相似之處？</p>
 </div>
 
-<div style="border-left:6px solid #e0738a;padding:6px 14px;margin:22px 0 12px 0;font-weight:bold;color:#d83a5e;font-size:16px;">
+<div style="border-top:2px dashed #8a6bd8;margin:28px 0 16px;text-align:center;color:#6b3bf6;font-weight:bold;padding-top:12px;">
 —— 解答 ——
 </div>
 
-<div style="background:#ffffff;border-radius:10px;padding:16px 18px;margin-bottom:14px;font-size:14px;">
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A1.</b> 後端<b>有收到</b>請求並處理了；是<b>瀏覽器</b>發現回應沒帶允許的標頭，把回應扣下不交給前端 JS。後端補 <code>Access-Control-Allow-Origin</code>（Spring 可用 <code>@CrossOrigin</code> 或全域 CORS 設定）。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A2.</b> <code>@Entity</code> 類別 ↔ 一張表；一個物件 ↔ 一列（row）；一個屬性 ↔ 一個欄位（column）。SQL 與欄位轉換由 Hibernate 代勞，你只操作物件。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A3.</b> 1 + 100 = <b>101 次</b>（1 次查清單，加 N 次查 lazy 關聯）。修法：<code>join fetch</code>（或 <code>@BatchSize</code>）一次撈回。不預設 eager 是因為它會把整張關聯網都拖出來、不管用不用得到；lazy 的代價是 N+1 與離開交易後的 <code>LazyInitializationException</code>，所以要自己控制何時抓。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A4.</b> <b>A（Atomicity）</b>：全做或全不做，例外時整段 rollback，A 的扣款會被還原。<code>@Transactional</code> 本質是關掉 autocommit，最後一次 commit 或 rollback。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A5.</b> 髒讀：讀到別人<b>未 commit</b> 的資料。不可重複讀：同一筆資料被別人改後，我讀兩次結果不同。幻讀：同條件被別人新增資料後，兩次筆數不同。級別：讀未提交（都不擋）→ 讀已提交（擋髒讀）→ 可重複讀（再擋不可重複讀）→ 序列化（再擋幻讀）。MySQL 預設<b>可重複讀</b>；一般查詢走快照讀，幾乎看不到幻讀，要更嚴就用 <code>FOR UPDATE</code> 或 UNIQUE 索引。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A6.</b> 手動改各環境的表會漏改、亂序、沒紀錄。Flyway 把每次變更寫成<b>有版本的 SQL 腳本</b>，部署時自動跑到最新，並記在 <code>flyway_schema_history</code>。<code>hbm2ddl auto</code> 看不到實際 SQL、也回不去，不適合正式環境。</p>
-<p style="margin:0 0 8px 0;"><b style="color:#d83a5e;">A7.</b> B+ 樹路標在上、資料在葉、葉頁串成鏈；又矮又寬，所以找一筆只讀約 <b>3、4 頁</b>。<code>EXPLAIN</code> 看 <code>key</code> 有沒有值、<code>type</code> 是不是 <code>ALL</code>（ALL 代表全表掃描，沒走索引）。</p>
-<p style="margin:0;"><b style="color:#d83a5e;">A8.</b> ① 先數 SQL 次數：是不是 N+1？→ 用 <code>join fetch</code>／<code>@BatchSize</code>（C1-2）。② 把慢的那條 SQL 拿去跑 <code>EXPLAIN</code>，看有沒有走索引、是不是 <code>type=ALL</code>（C4-1）。③ 若缺索引，用 Flyway 新增一支有版本的 migration 腳本加上去，讓各環境一致（C3）。</p>
+<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A1.</b> 三個都會失效。<br>
+(a) 對欄位套了函式，MySQL 拿不到 <code>created_at</code> 原值去比對排好序的索引。改寫成 <code>created_at &gt;= '2026-12-01' AND created_at &lt; '2026-12-02'</code>。<br>
+(b) <code>%</code> 開頭的 LIKE 不知道從哪個字開始比，無法利用排序。<br>
+(c) 隱式轉換：字串欄位跟數字比較，MySQL 會把欄位轉成數字，等於對欄位做了函式。改成 <code>phone = '912345678'</code>。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A2.</b> 複合索引依 a → b → c 排序，跳過最左欄 <code>a</code>，b 和 c 在索引裡並不是整體有序，所以用不上（最左前綴原則）。第二句要的 a、b 都在索引裡，二級索引本來就存「索引欄位 + 主鍵」，不用回主表拿資料，這叫<b>覆蓋索引（covering index）</b>。缺欄位才需要回表。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A3.</b> 位置：Hazelcast 內嵌在 Java 行程裡，資料就在應用自己的記憶體；Redis 是獨立伺服器，應用要走網路連過去。生死關係：Hazelcast 跟應用一起啟動、一起結束，節點之間自己同步；Redis 獨立運作，應用掛了它還在。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A4.</b> 備份數 = 1（預設）：每份資料在另一台有一份備援，掛一台時備援自動升格為主資料，並重新補出新的副本，資料不丟。備份數 = 0：沒有備援，那個節點上的資料就丟了。不改用 Redis pub/sub，是因為多一套要部署、監控、做高可用（HA）的元件，客戶環境也不一定允許安裝。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A5.</b> 輪詢是客戶端固定去問，沒新東西也要問，浪費資源且有延遲。WebSocket 先做一次 HTTP 握手（回應 101 Switching Protocols），升級成持續的雙向連線，伺服器可以主動推。新麻煩：連線斷掉就收不到訊息，所以需要重連與補訊息機制。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A6.</b><br>
+1. 心跳（heartbeat）：發現悄悄斷掉的連線。<br>
+2. 指數退避加抖動（exponential backoff + jitter）：重連間隔逐次加倍並加隨機值，避免大量客戶端同時湧入。<br>
+3. 帶最後收到的 id 重連：伺服器據此補送斷線期間漏掉的訊息。<br>
+4. 用 id 去重：補送可能和已收到的重疊，客戶端靠 id 丟掉重複的。</p>
+
+<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A7.</b> 三個好處：削峰（尖峰先排隊）、解耦（發送方不認識接收方）、重試（處理失敗可再試）。適合「不用馬上拿到結果」的事，例如寄信、產報表；需要立刻回傳結果的同步查詢不適合。</p>
+
+<p style="margin:0 0 0;"><b style="color:#6b3bf6;">A8.</b> 因為沒收到 ack，broker 會把訊息重新投遞，業務邏輯就被執行第二次。所以 ack 要等事情真的處理完才送，而且重複投遞一定會發生，消費端要用訊息 id 或唯一鍵做成<b>冪等（idempotent）</b>：同一則訊息處理多次，結果跟處理一次一樣。重試用完仍失敗的訊息轉進<b>死信佇列（DLQ, dead letter queue）</b>，留待人工或另外處理。順序只有「單一佇列配單一消費者」才保證。與 Q6 的相似處：兩者都是「可能收到重複的東西，所以接收端要靠 id 去重／做冪等」，這是分散式系統裡常見的共通做法。</p>
 </div>
+
+<div style="text-align:center;color:#6b3bf6;font-size:13px;margin-top:12px;">答對一半以上就很棒了，錯的題目回頭看當天那一課，下週繼續加油 💪</div>
 
 </div>
