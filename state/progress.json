@@ -1,5 +1,5 @@
 {
-  "current_index": 53,
+  "current_index": 54,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -426,6 +426,11 @@
     {
       "topic": "D3-2｜ack 什麼時候送；重複投遞要冪等；死信佇列",
       "finished": "2026-12-18",
+      "steps": 1
+    },
+    {
+      "topic": "D4-1｜倒排索引：為什麼 Solr 查得比逐列比對快",
+      "finished": "2026-12-19",
       "steps": 1
     }
   ]
