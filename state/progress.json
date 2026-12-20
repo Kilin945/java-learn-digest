@@ -1,5 +1,5 @@
 {
-  "current_index": 54,
+  "current_index": 55,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -431,6 +431,11 @@
     {
       "topic": "D4-1｜倒排索引：為什麼 Solr 查得比逐列比對快",
       "finished": "2026-12-19",
+      "steps": 1
+    },
+    {
+      "topic": "D4-2｜相關性分數怎麼排序；中文沒有空格怎麼斷詞",
+      "finished": "2026-12-20",
       "steps": 1
     }
   ]
