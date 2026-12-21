@@ -1,5 +1,5 @@
 {
-  "current_index": 55,
+  "current_index": 56,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -436,6 +436,11 @@
     {
       "topic": "D4-2｜相關性分數怎麼排序；中文沒有空格怎麼斷詞",
       "finished": "2026-12-20",
+      "steps": 1
+    },
+    {
+      "topic": "D5｜金鑰編進 WAR 防得了什麼、防不了什麼；KMS／Vault 的正解",
+      "finished": "2026-12-21",
       "steps": 1
     }
   ]
