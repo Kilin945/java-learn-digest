@@ -1,5 +1,5 @@
 {
-  "current_index": 56,
+  "current_index": 57,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -441,6 +441,11 @@
     {
       "topic": "D5｜金鑰編進 WAR 防得了什麼、防不了什麼；KMS／Vault 的正解",
       "finished": "2026-12-21",
+      "steps": 1
+    },
+    {
+      "topic": "D6-1｜集中式日誌；敏感欄位在寫入時就遮罩（卡號遮罩）",
+      "finished": "2026-12-22",
       "steps": 1
     }
   ]
