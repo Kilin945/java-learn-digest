@@ -1,5 +1,5 @@
 {
-  "current_index": 58,
+  "current_index": 59,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -451,6 +451,11 @@
     {
       "topic": "D6-2｜可觀測性三本柱：logs／metrics／traces",
       "finished": "2026-12-23",
+      "steps": 1
+    },
+    {
+      "topic": "D7-1｜HTTPS 憑證鏈怎麼驗；自簽憑證為什麼連不上",
+      "finished": "2026-12-24",
       "steps": 1
     }
   ]
