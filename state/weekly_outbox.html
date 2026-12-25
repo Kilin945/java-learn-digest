@@ -1,85 +1,62 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;color:#333;">
+<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;font-size:15px;line-height:1.75;color:#333333;">
 
-<div style="border-left:6px solid #8a6bd8;padding:8px 14px;margin-bottom:16px;font-size:17px;font-weight:bold;color:#6b3bf6;">
-📘 每週回顧 · Java / Spring Boot · 2026-12-18
-</div>
+  <div style="background:#f9edf6;border-left:6px solid #c56bb0;border-radius:10px;padding:14px 18px;margin-bottom:18px;">
+    <div style="font-size:18px;font-weight:700;color:#b04b9b;">📘 每週回顧 · Java / Spring Boot · 2026-12-25</div>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0;">這週你從資料庫索引一路走到 Hazelcast、WebSocket、RabbitMQ。先別看解答，每題花 30 秒自己在腦中回答，再對照信末。答錯的地方就是最值得複習的地方。</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:18px;">
+    <p style="margin:0;">這週從搜尋、金鑰管理、可觀測性一路走到 HTTPS，都是後端 REST API 上線後會碰到的事。先<b>不要往下捲</b>，每題用自己的話講一兩句，講不出「為什麼」的那題，就是最值得回頭看的地方。</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q1（暖身）</p>
-<p style="margin:0;">下面三個查詢，哪些會讓 MySQL 的索引失效？各自的原因是什麼？<br>
-(a) <code>WHERE DATE(created_at) = '2026-12-01'</code><br>
-(b) <code>WHERE name LIKE '%wang'</code><br>
-(c) <code>WHERE phone = 912345678</code>（<code>phone</code> 是 VARCHAR 欄位）</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q1 · 暖身｜搜尋</div>
+    <p style="margin:6px 0 0;">Solr 的 inverted index（倒排索引）存的是什麼對應什麼？為什麼它比逐列比對快？代價又是什麼？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q2</p>
-<p style="margin:0;">有一個複合索引 <code>(a, b, c)</code>。<code>WHERE b = 1 AND c = 2</code> 為什麼用不到它？<code>SELECT a, b FROM t WHERE a = 1</code> 為什麼可能不需要「回表」？這種情況叫什麼？</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q2 · 基礎｜可觀測性</div>
+    <p style="margin:6px 0 0;">logs、metrics、traces 各回答什麼問題？靠什麼把同一個請求的資料串起來？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q3</p>
-<p style="margin:0;">Hazelcast 和 Redis 最核心的差別是什麼？請從「資料放在哪」與「跟應用的生死關係」兩個角度說明。</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q3 · 基礎｜HTTPS</div>
+    <p style="margin:6px 0 0;">Client 連上一個 HTTPS 網站時，要通過哪些檢查才會放行？為什麼 self-signed certificate（自簽憑證）預設連不上？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q4</p>
-<p style="margin:0;">Hazelcast 叢集裡有一個節點突然掛掉，在「備份數 = 1」和「備份數 = 0」兩種設定下，資料各會怎樣？另外，為什麼這個專案不乾脆改用 Redis pub/sub？</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q4 · 理解｜Log 與敏感資料</div>
+    <p style="margin:6px 0 0;">同事說：「卡號先完整寫進 log，進到 Splunk／ELK 之後再用 RBAC 擋住就好。」問題在哪裡？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q5</p>
-<p style="margin:0;">相較於 HTTP 輪詢（polling），WebSocket 解決了什麼問題？它是怎麼從 HTTP 升級過去的？它帶來了什麼新的麻煩？</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q5 · 理解｜搜尋排序</div>
+    <p style="margin:6px 0 0;">BM25 在什麼情況下會給一份文件較高分？搜中文時，為什麼 index 和 query 兩邊要用同一套斷詞？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q6</p>
-<p style="margin:0;">WebSocket 斷線重連要做哪四件事？請各用一句話說明它解決什麼問題。</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
+    <div style="font-weight:700;color:#b04b9b;">Q6 · 應用｜金鑰管理</div>
+    <p style="margin:6px 0 0;">把 HMAC 金鑰用 AES 加密後編進 WAR，擋得住什麼、擋不住什麼？改放 KMS 或 Vault 多得到什麼？兩者又怎麼選？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q7</p>
-<p style="margin:0;">訊息佇列（如 RabbitMQ）的三個主要好處是什麼？什麼樣的工作適合丟進佇列，什麼樣的不適合？</p>
-</div>
+  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:24px;">
+    <div style="font-weight:700;color:#b04b9b;">Q7 · 綜合情境｜HTTPS</div>
+    <p style="margin:6px 0 0;">你的 Spring Boot 服務要呼叫一個用內部 CA 簽發憑證的 API，出現憑證錯誤。有人貼了一段 trust-all 程式說「這樣就通了」。它關掉了哪兩道檢查？你會怎麼修？修完可能還會踩到哪兩個坑？</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 6px;font-weight:bold;color:#6b3bf6;">Q8（綜合）</p>
-<p style="margin:0;">消費端「處理完業務邏輯、還沒送 ack 就斷線」，會發生什麼事？消費端該怎麼設計才不會出事？如果訊息重試用完還是失敗，該去哪裡？順序在什麼條件下才有保證？另外，這和 Q6 的「去重」在概念上有什麼相似之處？</p>
-</div>
+  <div style="text-align:center;color:#b04b9b;font-weight:700;margin:28px 0 18px;">—— 解答 ——</div>
 
-<div style="border-top:2px dashed #8a6bd8;margin:28px 0 16px;text-align:center;color:#6b3bf6;font-weight:bold;padding-top:12px;">
-—— 解答 ——
-</div>
+  <div style="background:#f9edf6;border-radius:10px;padding:16px 18px;">
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A1.</b> 存的是「詞 → 文件清單」。文件事先斷詞建好索引，查詢時直接取清單，不必逐列掃描，所以耗時不會跟著資料量線性成長。代價是寫入時要花成本建索引，而且 index 和 query 兩邊要用同一套正規化。</p>
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A2.</b> logs 說「發生什麼」，metrics 說「有多嚴重」，traces 說「慢在哪一站」。靠同一個 traceId 串起來。</p>
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A3.</b> 沿著憑證鏈逐層驗簽章，要追到信任名單裡的 root（Java 預設是 <code>cacerts</code>），還要沒過期、網址相符。自簽憑證的簽發者是自己，又不在信任名單裡，所以被拒絕。</p>
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A4.</b> log 一寫出去就可能被複製、轉送、備份，那些副本你管不到，RBAC 只管得到查詢平台這個入口。所以要在<b>寫入 log 的當下</b>就做 masking（遮罩）。集中查詢、權限與稽核仍然需要，但不能取代遮罩。</p>
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A5.</b> 查詢詞在文件中出現越多（加分幅度會遞減）、詞越稀有、文件越短，分數越高。中文沒有空格，要靠詞典切詞或 bigram（二字一組）；兩邊切法不同，詞就對不上，會漏查或排序失準。</p>
+    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A6.</b> 只擋得住「設定檔單獨外洩」。擋不住反編譯，因為密文和解密邏輯在同一包。外部化到 KMS／Vault 之後，金鑰不落地、取用可稽核、輪替不用重新部署。KMS 多為雲端託管、主要管金鑰；Vault 可自架，能管金鑰、密碼、憑證，也能發短期憑證。</p>
+    <p style="margin:0;"><b style="color:#b04b9b;">A7.</b> 典型的 trust-all 關掉了<b>憑證鏈驗證</b>（<code>TrustStrategy</code> 一律回 <code>true</code>）和<b>主機名驗證</b>（<code>NoopHostnameVerifier</code>），中間人因此可以冒充對方。正解是兩道檢查都保留，把內部 CA 匯入 truststore（信任庫）。兩個坑：① 指定自己的 truststore 會<b>取代</b>預設的 <code>cacerts</code>，服務若同時要連公開網站，truststore 裡也要有公開 CA；② 呼叫用的網址仍須符合憑證的 SAN（Subject Alternative Name，憑證上列出的有效網域或 IP）。</p>
+  </div>
 
-<div style="background:#f1ecfb;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A1.</b> 三個都會失效。<br>
-(a) 對欄位套了函式，MySQL 拿不到 <code>created_at</code> 原值去比對排好序的索引。改寫成 <code>created_at &gt;= '2026-12-01' AND created_at &lt; '2026-12-02'</code>。<br>
-(b) <code>%</code> 開頭的 LIKE 不知道從哪個字開始比，無法利用排序。<br>
-(c) 隱式轉換：字串欄位跟數字比較，MySQL 會把欄位轉成數字，等於對欄位做了函式。改成 <code>phone = '912345678'</code>。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A2.</b> 複合索引依 a → b → c 排序，跳過最左欄 <code>a</code>，b 和 c 在索引裡並不是整體有序，所以用不上（最左前綴原則）。第二句要的 a、b 都在索引裡，二級索引本來就存「索引欄位 + 主鍵」，不用回主表拿資料，這叫<b>覆蓋索引（covering index）</b>。缺欄位才需要回表。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A3.</b> 位置：Hazelcast 內嵌在 Java 行程裡，資料就在應用自己的記憶體；Redis 是獨立伺服器，應用要走網路連過去。生死關係：Hazelcast 跟應用一起啟動、一起結束，節點之間自己同步；Redis 獨立運作，應用掛了它還在。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A4.</b> 備份數 = 1（預設）：每份資料在另一台有一份備援，掛一台時備援自動升格為主資料，並重新補出新的副本，資料不丟。備份數 = 0：沒有備援，那個節點上的資料就丟了。不改用 Redis pub/sub，是因為多一套要部署、監控、做高可用（HA）的元件，客戶環境也不一定允許安裝。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A5.</b> 輪詢是客戶端固定去問，沒新東西也要問，浪費資源且有延遲。WebSocket 先做一次 HTTP 握手（回應 101 Switching Protocols），升級成持續的雙向連線，伺服器可以主動推。新麻煩：連線斷掉就收不到訊息，所以需要重連與補訊息機制。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A6.</b><br>
-1. 心跳（heartbeat）：發現悄悄斷掉的連線。<br>
-2. 指數退避加抖動（exponential backoff + jitter）：重連間隔逐次加倍並加隨機值，避免大量客戶端同時湧入。<br>
-3. 帶最後收到的 id 重連：伺服器據此補送斷線期間漏掉的訊息。<br>
-4. 用 id 去重：補送可能和已收到的重疊，客戶端靠 id 丟掉重複的。</p>
-
-<p style="margin:0 0 8px;"><b style="color:#6b3bf6;">A7.</b> 三個好處：削峰（尖峰先排隊）、解耦（發送方不認識接收方）、重試（處理失敗可再試）。適合「不用馬上拿到結果」的事，例如寄信、產報表；需要立刻回傳結果的同步查詢不適合。</p>
-
-<p style="margin:0 0 0;"><b style="color:#6b3bf6;">A8.</b> 因為沒收到 ack，broker 會把訊息重新投遞，業務邏輯就被執行第二次。所以 ack 要等事情真的處理完才送，而且重複投遞一定會發生，消費端要用訊息 id 或唯一鍵做成<b>冪等（idempotent）</b>：同一則訊息處理多次，結果跟處理一次一樣。重試用完仍失敗的訊息轉進<b>死信佇列（DLQ, dead letter queue）</b>，留待人工或另外處理。順序只有「單一佇列配單一消費者」才保證。與 Q6 的相似處：兩者都是「可能收到重複的東西，所以接收端要靠 id 去重／做冪等」，這是分散式系統裡常見的共通做法。</p>
-</div>
-
-<div style="text-align:center;color:#6b3bf6;font-size:13px;margin-top:12px;">答對一半以上就很棒了，錯的題目回頭看當天那一課，下週繼續加油 💪</div>
+  <div style="margin-top:18px;padding:14px 18px;border-left:6px solid #c56bb0;background:#ffffff;">
+    答不順的題目，隔一兩天再蓋住解答重講一次。特別推薦拿 Q6 和 Q7 練習：兩題都在問「這個做法到底保護了什麼」。
+  </div>
 
 </div>
