@@ -1,5 +1,5 @@
 {
-  "current_index": 59,
+  "current_index": 60,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -456,6 +456,11 @@
     {
       "topic": "D7-1｜HTTPS 憑證鏈怎麼驗；自簽憑證為什麼連不上",
       "finished": "2026-12-24",
+      "steps": 1
+    },
+    {
+      "topic": "D7-2｜trust-all 到底關掉了什麼；正解是把自簽 CA 加進 truststore",
+      "finished": "2026-12-25",
       "steps": 1
     }
   ]
