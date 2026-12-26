@@ -1,5 +1,5 @@
 {
-  "current_index": 60,
+  "current_index": 61,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -461,6 +461,11 @@
     {
       "topic": "D7-2｜trust-all 到底關掉了什麼；正解是把自簽 CA 加進 truststore",
       "finished": "2026-12-25",
+      "steps": 1
+    },
+    {
+      "topic": "R1｜為什麼文件要切塊、不整篇丟給模型；切開後語意斷掉怎麼辦",
+      "finished": "2026-12-26",
       "steps": 1
     }
   ]
