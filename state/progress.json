@@ -1,5 +1,5 @@
 {
-  "current_index": 61,
+  "current_index": 62,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -466,6 +466,11 @@
     {
       "topic": "R1｜為什麼文件要切塊、不整篇丟給模型；切開後語意斷掉怎麼辦",
       "finished": "2026-12-26",
+      "steps": 1
+    },
+    {
+      "topic": "R2-1｜關鍵字是字面比對、向量是意思比對；各自擅長什麼",
+      "finished": "2026-12-27",
       "steps": 1
     }
   ]
