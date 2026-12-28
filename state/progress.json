@@ -1,5 +1,5 @@
 {
-  "current_index": 62,
+  "current_index": 63,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -471,6 +471,11 @@
     {
       "topic": "R2-1｜關鍵字是字面比對、向量是意思比對；各自擅長什麼",
       "finished": "2026-12-27",
+      "steps": 1
+    },
+    {
+      "topic": "R2-2｜混合檢索；換 embedding 模型為什麼要整個索引重算",
+      "finished": "2026-12-28",
       "steps": 1
     }
   ]
