@@ -1,5 +1,5 @@
 {
-  "current_index": 63,
+  "current_index": 64,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -476,6 +476,11 @@
     {
       "topic": "R2-2｜混合檢索；換 embedding 模型為什麼要整個索引重算",
       "finished": "2026-12-28",
+      "steps": 1
+    },
+    {
+      "topic": "R3｜chunk 切太大、太小各會怎樣；怎麼評估切得好不好",
+      "finished": "2026-12-29",
       "steps": 1
     }
   ]
