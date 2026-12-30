@@ -1,5 +1,5 @@
 {
-  "current_index": 64,
+  "current_index": 65,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -481,6 +481,11 @@
     {
       "topic": "R3｜chunk 切太大、太小各會怎樣；怎麼評估切得好不好",
       "finished": "2026-12-29",
+      "steps": 1
+    },
+    {
+      "topic": "R4｜檢索結果怎麼放進 prompt；塞太多會怎樣；模型還是亂編怎麼辦",
+      "finished": "2026-12-30",
       "steps": 1
     }
   ]
