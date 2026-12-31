@@ -1,5 +1,5 @@
 {
-  "current_index": 65,
+  "current_index": 66,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -486,6 +486,11 @@
     {
       "topic": "R4｜檢索結果怎麼放進 prompt；塞太多會怎樣；模型還是亂編怎麼辦",
       "finished": "2026-12-30",
+      "steps": 1
+    },
+    {
+      "topic": "F1｜多節點快取不一致：失效廣播的設計與取捨",
+      "finished": "2026-12-31",
       "steps": 1
     }
   ]
