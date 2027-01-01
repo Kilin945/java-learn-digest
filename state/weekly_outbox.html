@@ -1,62 +1,70 @@
-<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;font-size:15px;line-height:1.75;color:#333333;">
+<div style="max-width:680px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;font-size:15px;line-height:1.75;color:#2b2b2b;">
 
-  <div style="background:#f9edf6;border-left:6px solid #c56bb0;border-radius:10px;padding:14px 18px;margin-bottom:18px;">
-    <div style="font-size:18px;font-weight:700;color:#b04b9b;">📘 每週回顧 · Java / Spring Boot · 2026-12-25</div>
-  </div>
+<div style="background:#ecf7ef;border-left:6px solid #4caf72;border-radius:10px;padding:14px 18px;margin-bottom:16px;">
+<div style="font-size:18px;font-weight:700;color:#1e9e57;">📘 每週回顧 · Java / Spring Boot · 2027-01-01</div>
+<div style="margin-top:6px;">這週從 RAG 的切塊、檢索、組 prompt，一路走到多節點快取和資安設備排查。先<b>不要往下捲</b>，每題用自己的話講一遍（或寫兩三句），再對解答。</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:18px;">
-    <p style="margin:0;">這週從搜尋、金鑰管理、可觀測性一路走到 HTTPS，都是後端 REST API 上線後會碰到的事。先<b>不要往下捲</b>，每題用自己的話講一兩句，講不出「為什麼」的那題，就是最值得回頭看的地方。</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q1｜暖身：切塊</div>
+<div>RAG 為什麼不把整份文件丟給模型？切開後語意在邊界斷掉，你會用哪兩招補？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q1 · 暖身｜搜尋</div>
-    <p style="margin:6px 0 0;">Solr 的 inverted index（倒排索引）存的是什麼對應什麼？為什麼它比逐列比對快？代價又是什麼？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q2｜關鍵字還是向量？</div>
+<div>使用者分別問了「錯誤代碼 E1023 是什麼」和「我的錢怎麼轉不出去」。哪一句比較適合關鍵字搜尋（keyword search），哪一句比較適合向量搜尋（vector search）？為什麼？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q2 · 基礎｜可觀測性</div>
-    <p style="margin:6px 0 0;">logs、metrics、traces 各回答什麼問題？靠什麼把同一個請求的資料串起來？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q3｜快取失效</div>
+<div>三個節點各有 local cache，某筆設定在 DB 改了。為什麼建議廣播「哪個 key 失效」，而不是直接推新值？廣播應該在 commit 前還是後送？某個節點漏收時靠什麼接住？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q3 · 基礎｜HTTPS</div>
-    <p style="margin:6px 0 0;">Client 連上一個 HTTPS 網站時，要通過哪些檢查才會放行？為什麼 self-signed certificate（自簽憑證）預設連不上？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q4｜換模型</div>
+<div>同事把查詢端換成新的 embedding model（嵌入模型），想說「舊索引先留著，之後新增的文件再用新模型算就好」。這樣會出什麼問題？正確做法是什麼？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q4 · 理解｜Log 與敏感資料</div>
-    <p style="margin:6px 0 0;">同事說：「卡號先完整寫進 log，進到 Splunk／ELK 之後再用 RBAC 擋住就好。」問題在哪裡？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q5｜混合檢索 + chunk 大小</div>
+<div>(a) 混合檢索（hybrid search）的兩路結果，為什麼用 RRF（Reciprocal Rank Fusion，依名次合併），而不直接把兩邊分數相加？<br>
+(b) 檢索常撈到「結論」卻漏掉它的「前提」，chunk 可能太大還是太小？你會用什麼數據確認調整有效？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q5 · 理解｜搜尋排序</div>
-    <p style="margin:6px 0 0;">BM25 在什麼情況下會給一份文件較高分？搜中文時，為什麼 index 和 query 兩邊要用同一套斷詞？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q6｜情境除錯：模型亂編</div>
+<div>客服機器人回了一條文件裡根本沒有的優惠。請依「檢索 → prompt → 回答檢查」的順序，說明你會查什麼、加什麼防線。有人提議「把 top 50 段落全塞進 prompt 就不會漏了」，你怎麼回？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:14px;">
-    <div style="font-weight:700;color:#b04b9b;">Q6 · 應用｜金鑰管理</div>
-    <p style="margin:6px 0 0;">把 HMAC 金鑰用 AES 加密後編進 WAR，擋得住什麼、擋不住什麼？改放 KMS 或 Vault 多得到什麼？兩者又怎麼選？</p>
-  </div>
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-bottom:12px;">
+<div style="font-weight:700;color:#1e9e57;">Q7｜綜合：API 被資安設備擋下</div>
+<div>你的 Spring Boot REST API 回應一段含大量文件內容的 JSON，瀏覽器收到的卻是被改寫的頁面。排查順序是什麼？若資安規則調不了、對方同意改用 gzip 傳 request body，後端要怎麼分辨新舊格式？又有哪些保護要自己補回來？</div>
+</div>
 
-  <div style="background:#ffffff;border:1px solid #eeeeee;border-radius:10px;padding:16px 18px;margin-bottom:24px;">
-    <div style="font-weight:700;color:#b04b9b;">Q7 · 綜合情境｜HTTPS</div>
-    <p style="margin:6px 0 0;">你的 Spring Boot 服務要呼叫一個用內部 CA 簽發憑證的 API，出現憑證錯誤。有人貼了一段 trust-all 程式說「這樣就通了」。它關掉了哪兩道檢查？你會怎麼修？修完可能還會踩到哪兩個坑？</p>
-  </div>
+<div style="text-align:center;color:#1e9e57;font-weight:700;margin:26px 0 14px;">—— 解答 ——</div>
 
-  <div style="text-align:center;color:#b04b9b;font-weight:700;margin:28px 0 18px;">—— 解答 ——</div>
+<div style="background:#ecf7ef;border-radius:10px;padding:14px 18px;">
 
-  <div style="background:#f9edf6;border-radius:10px;padding:16px 18px;">
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A1.</b> 存的是「詞 → 文件清單」。文件事先斷詞建好索引，查詢時直接取清單，不必逐列掃描，所以耗時不會跟著資料量線性成長。代價是寫入時要花成本建索引，而且 index 和 query 兩邊要用同一套正規化。</p>
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A2.</b> logs 說「發生什麼」，metrics 說「有多嚴重」，traces 說「慢在哪一站」。靠同一個 traceId 串起來。</p>
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A3.</b> 沿著憑證鏈逐層驗簽章，要追到信任名單裡的 root（Java 預設是 <code>cacerts</code>），還要沒過期、網址相符。自簽憑證的簽發者是自己，又不在信任名單裡，所以被拒絕。</p>
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A4.</b> log 一寫出去就可能被複製、轉送、備份，那些副本你管不到，RBAC 只管得到查詢平台這個入口。所以要在<b>寫入 log 的當下</b>就做 masking（遮罩）。集中查詢、權限與稽核仍然需要，但不能取代遮罩。</p>
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A5.</b> 查詢詞在文件中出現越多（加分幅度會遞減）、詞越稀有、文件越短，分數越高。中文沒有空格，要靠詞典切詞或 bigram（二字一組）；兩邊切法不同，詞就對不上，會漏查或排序失準。</p>
-    <p style="margin:0 0 12px;"><b style="color:#b04b9b;">A6.</b> 只擋得住「設定檔單獨外洩」。擋不住反編譯，因為密文和解密邏輯在同一包。外部化到 KMS／Vault 之後，金鑰不落地、取用可稽核、輪替不用重新部署。KMS 多為雲端託管、主要管金鑰；Vault 可自架，能管金鑰、密碼、憑證，也能發短期憑證。</p>
-    <p style="margin:0;"><b style="color:#b04b9b;">A7.</b> 典型的 trust-all 關掉了<b>憑證鏈驗證</b>（<code>TrustStrategy</code> 一律回 <code>true</code>）和<b>主機名驗證</b>（<code>NoopHostnameVerifier</code>），中間人因此可以冒充對方。正解是兩道檢查都保留，把內部 CA 匯入 truststore（信任庫）。兩個坑：① 指定自己的 truststore 會<b>取代</b>預設的 <code>cacerts</code>，服務若同時要連公開網站，truststore 裡也要有公開 CA；② 呼叫用的網址仍須符合憑證的 SAN（Subject Alternative Name，憑證上列出的有效網域或 IP）。</p>
-  </div>
+<p style="margin:0 0 10px;"><b>A1.</b> 模型一次能讀的量有限，整篇丟還會稀釋重點、增加成本。補法：依標題／段落切，再讓相鄰 chunk 重疊（overlap）。</p>
 
-  <div style="margin-top:18px;padding:14px 18px;border-left:6px solid #c56bb0;background:#ffffff;">
-    答不順的題目，隔一兩天再蓋住解答重講一次。特別推薦拿 Q6 和 Q7 練習：兩題都在問「這個做法到底保護了什麼」。
-  </div>
+<p style="margin:0 0 10px;"><b>A2.</b> 「E1023」用關鍵字，因為代號要字面對得上。「錢轉不出去」用向量，因為口語說法可能和文件用詞（例如「轉帳失敗」）不同，要比意思。</p>
+
+<p style="margin:0 0 10px;"><b>A3.</b> 推新值時，訊息到達順序一亂，舊值可能蓋掉新值；只通知失效、下次重讀就避開了。要在 <b>commit 後</b>廣播，否則別的節點可能重讀到舊資料又快取起來。漏收靠 TTL（存活時間）到期接住。短時間大量通知可以合併。</p>
+
+<p style="margin:0 0 10px;"><b>A4.</b> 不同模型產生的向量不能互相比較，新查詢比舊向量，結果沒有意義，新舊文件混在同一索引也一樣。建索引和查詢要用同一個模型，所以要拿<b>原文</b>把整個索引重算。</p>
+
+<p style="margin:0 0 10px;"><b>A5.</b> (a) 兩邊分數的尺度不同，直接相加沒有可比性；名次可以。<br>
+(b) 多半是<b>太小</b>，前提和結論分家了。可放大 chunk 或加重疊，再用一組真實問題分別量<b>檢索命中率</b>和<b>回答有沒有依據</b>。</p>
+
+<p style="margin:0 0 10px;"><b>A6.</b> 檢索：有沒有撈到相關段落、分數是否太低。Prompt：只放高分的少量段落並附來源，限定只能依資料回答。回答檢查：核對出處與內容，沒依據或分數太低就轉真人。塞 top 50 會超出上限、稀釋重點、變貴變慢，不是解法。</p>
+
+<p style="margin:0;"><b>A7.</b> 先比對兩端紀錄，定位是哪一層改的；帶著 support ID 等證據找資安調規則。調不了，才在對方知情同意下改傳輸方式。後端看開頭兩個 byte 是否為 <code>1f 8b</code>（gzip 的 magic number）決定要不要解壓，並保留舊格式。同時要自己接回<b>大小限制</b>（特別是解壓後的大小）和<b>內容驗證</b>。<br>
+<span style="color:#555;">補充：本題情境是「回應」被改寫，gzip 那段問的是 request body 方向。回應方向同樣要先定位、先找資安，不要直接繞。</span></p>
+
+</div>
+
+<div style="background:#ffffff;border:1px solid #dcebe0;border-radius:10px;padding:14px 18px;margin-top:14px;">
+💡 <b>串起來記：</b>切塊 → 建索引（同一個 embedding model）→ 混合檢索 → 少量段落進 prompt → 檢查出處。答不順的題目，回去翻那天的信，隔兩天再講一次。
+</div>
 
 </div>
