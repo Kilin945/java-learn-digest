@@ -1,5 +1,5 @@
 {
-  "current_index": 66,
+  "current_index": 67,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -491,6 +491,11 @@
     {
       "topic": "F1｜多節點快取不一致：失效廣播的設計與取捨",
       "finished": "2026-12-31",
+      "steps": 1
+    },
+    {
+      "topic": "F2｜回應被資安設備擋下或改寫：怎麼排查、怎麼繞開",
+      "finished": "2027-01-01",
       "steps": 1
     }
   ]
