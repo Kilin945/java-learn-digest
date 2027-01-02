@@ -1,5 +1,5 @@
 {
-  "current_index": 67,
+  "current_index": 68,
   "step": 1,
   "covered": [],
   "completed_topics": [
@@ -496,6 +496,11 @@
     {
       "topic": "F2｜回應被資安設備擋下或改寫：怎麼排查、怎麼繞開",
       "finished": "2027-01-01",
+      "steps": 1
+    },
+    {
+      "topic": "F3｜多方即時會談的後端：參與者模型、訊息路由、轉接互斥",
+      "finished": "2027-01-02",
       "steps": 1
     }
   ]
